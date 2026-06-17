@@ -1,0 +1,7 @@
+tests/
+node_modules/
+tsconfig.json
+tsup.config.ts
+.gitignore
+.genkit/
+*.log

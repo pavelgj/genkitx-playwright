@@ -1,0 +1,57 @@
+{
+  "name": "genkitx-playwright",
+  "version": "0.3.0",
+  "description": "A Genkit middleware that gives LLMs access to a real browser via Playwright.",
+  "keywords": [
+    "genkit",
+    "genkit-plugin",
+    "genkit-middleware",
+    "playwright",
+    "browser",
+    "automation",
+    "ai",
+    "agent"
+  ],
+  "type": "commonjs",
+  "main": "lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.mjs",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "scripts": {
+    "check": "tsc",
+    "compile": "tsup-node",
+    "build:clean": "rimraf ./lib",
+    "build": "npm-run-all build:clean check compile",
+    "build:watch": "tsup-node --watch",
+    "run-sample": "npx genkit start -- tsx samples/playwright.ts",
+    "test": "node --import tsx --test ./tests/*_test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pavelgj/genkitx-playwright"
+  },
+  "author": "genkit",
+  "license": "Apache-2.0",
+  "peerDependencies": {
+    "genkit": "^1.37.0"
+  },
+  "dependencies": {
+    "playwright": "^1.61.0"
+  },
+  "devDependencies": {
+    "genkit-cli": "^1.37.0",
+    "@genkit-ai/google-genai": "^1.37.0",
+    "@types/node": "^20.11.16",
+    "npm-run-all": "^4.1.5",
+    "rimraf": "^6.0.1",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.3.0"
+  }
+}
